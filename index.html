@@ -1,0 +1,381 @@
+
+<style>
+*{box-sizing:border-box}
+.tab-bar{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:all 0.15s;font-weight:400}
+.tab.active{font-weight:500}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:12px}
+.day-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.day-row:last-child{border-bottom:none}
+.day-row:hover .day-label{opacity:0.8}
+.day-label{min-width:80px;flex-shrink:0}
+.day-name{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.day-type{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.task-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px}
+.task-desc{font-size:12px;color:var(--color-text-secondary);margin:0}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500;margin-left:6px;vertical-align:middle}
+.tip-box{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:10px;font-size:13px}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-text-tertiary);margin:0 0 10px}
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.progress-track{flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.cta-btn{display:inline-block;padding:8px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:transparent;color:var(--color-text-primary);margin:4px 4px 4px 0}
+.cta-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<h2 class="sr-only">Walk Edge ব্র্যান্ড — সপ্তাহ ২ থেকে ৪ পর্যন্ত বিস্তারিত দৈনিক পরিকল্পনা</h2>
+
+<div style="background:#042C53;border-radius:var(--border-radius-lg);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <p style="font-size:11px;color:#85B7EB;margin:0 0 3px;letter-spacing:0.06em;text-transform:uppercase">Walk Edge — বিস্তারিত প্ল্যান</p>
+    <p style="font-size:17px;font-weight:500;color:#fff;margin:0">সপ্তাহ ২ → ৪ (দিন ৮–৩০)</p>
+  </div>
+  <div style="text-align:right">
+    <p style="font-size:11px;color:#85B7EB;margin:0">সপ্তাহ ১ ✅ শেষ</p>
+    <p style="font-size:13px;color:#B5D4F4;margin:3px 0 0">ভিত্তি তৈরি হয়েছে</p>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="show('w2')" style="background:#E1F5EE;color:#085041;border-color:#5DCAA5">📸 সপ্তাহ ২</div>
+  <div class="tab" onclick="show('w3')" style="">🚀 সপ্তাহ ৩</div>
+  <div class="tab" onclick="show('w4')" style="">💰 সপ্তাহ ৪</div>
+  <div class="tab" onclick="show('content')" style="">📝 কন্টেন্ট আইডিয়া</div>
+  <div class="tab" onclick="show('checklist')" style="">✅ চেকলিস্ট</div>
+</div>
+
+<!-- WEEK 2 -->
+<div id="panel-w2" class="panel active">
+  <div class="tip-box" style="background:#E1F5EE;color:#085041;margin-bottom:14px">
+    <strong>সপ্তাহ ২ লক্ষ্য:</strong> পণ্য পাওয়া, ছবি তোলা, প্রতিদিন পোস্ট শুরু, প্রথম ফলোয়ার তৈরি
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ৮–৯ | পণ্য ও ফটোশুট</p>
+    <div class="day-row" onclick="sendPrompt('জুতার প্রফেশনাল ছবি তোলার জন্য কী কী লাগবে? মোবাইল দিয়ে কীভাবে সাদা ব্যাকগ্রাউন্ডে ছবি তুলবো?')">
+      <div class="day-label"><div class="day-name">দিন ৮</div><div class="day-type">শনিবার</div></div>
+      <div>
+        <p class="task-title">কোম্পানি থেকে পণ্য সংগ্রহ করুন ↗</p>
+        <p class="task-desc">পণ্য পাওয়ামাত্র প্যাকেজিং ও মান চেক করুন। সব ঠিক আছে কিনা দেখুন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('জুতার ছবির জন্য Canva দিয়ে কীভাবে Walk Edge ব্র্যান্ডের পোস্ট টেমপ্লেট বানাবো?')">
+      <div class="day-label"><div class="day-name">দিন ৯</div><div class="day-type">রবিবার</div></div>
+      <div>
+        <p class="task-title">ফটোশুট দিন — সব পণ্যের ছবি একদিনে ↗</p>
+        <p class="task-desc">সাদা কাগজ বা কাপড় ব্যাকগ্রাউন্ড, সকালের আলোয় তুলুন। প্রতিটি জুতার ৪–৫টি ছবি ও ১টি ভিডিও।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ১০–১১ | Page সাজানো ও প্রথম পোস্ট</p>
+    <div class="day-row" onclick="sendPrompt('Facebook Page এর About section, CTA button, এবং Pinned post কীভাবে সেটআপ করবো Walk Edge-এর জন্য?')">
+      <div class="day-label"><div class="day-name">দিন ১০</div><div class="day-type">সোমবার</div></div>
+      <div>
+        <p class="task-title">Page সম্পূর্ণ সাজান ↗</p>
+        <p class="task-desc">লোগো, কভার ফটো, About, WhatsApp বাটন, প্রথম Pinned পোস্ট। সব একদিনে শেষ করুন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর জন্য একটা লঞ্চ পোস্ট লিখে দাও। তরুণ ছেলেদের কাছে আকর্ষণীয় হতে হবে। বাংলা ও ইংরেজি মিক্স।')">
+      <div class="day-label"><div class="day-name">দিন ১১</div><div class="day-type">মঙ্গলবার</div></div>
+      <div>
+        <p class="task-title">প্রথম লঞ্চ পোস্ট করুন ↗</p>
+        <p class="task-desc">"আমরা এলাম!" — ব্র্যান্ড পরিচিতির পোস্ট। ৩টি সেরা পণ্যের ছবি একসাথে। রাত ৮টায় পোস্ট।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ১২–১৪ | গ্রুপ মার্কেটিং ও ফলোয়ার</p>
+    <div class="day-row" onclick="sendPrompt('কুষ্টিয়া এবং আশেপাশের এলাকার কোন Facebook গ্রুপগুলোতে জুতার পোস্ট করলে ভালো রেসপন্স পাবো?')">
+      <div class="day-label"><div class="day-name">দিন ১২</div><div class="day-type">বুধবার</div></div>
+      <div>
+        <p class="task-title">১০টি Facebook গ্রুপে পোস্ট করুন ↗</p>
+        <p class="task-desc">ইসলামী বিশ্ববিদ্যালয়, কুষ্টিয়া কলেজ, স্থানীয় বিক্রয় গ্রুপ। প্রতিটিতে আলাদা লেখা।</p>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">দিন ১৩</div><div class="day-type">বৃহস্পতিবার</div></div>
+      <div>
+        <p class="task-title">বন্ধুদের Like ও Share করতে বলুন</p>
+        <p class="task-desc">WhatsApp, Messenger-এ ব্যক্তিগতভাবে রিকোয়েস্ট করুন। ৫০–১০০ লাইক এভাবেই পাবেন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Facebook Page Like Campaign কীভাবে রান করবো? বাজেট কত রাখবো? টার্গেট কীভাবে সেট করবো?')">
+      <div class="day-label"><div class="day-name">দিন ১৪</div><div class="day-type">শুক্রবার</div></div>
+      <div>
+        <p class="task-title">Page Like Campaign শুরু করুন — ১,৫০০ টাকা ↗</p>
+        <p class="task-desc">Age 18–30, Male, বাংলাদেশ। ৭ দিন চালান। লক্ষ্য: ৩০০–৫০০ real follower।</p>
+        <span class="badge" style="background:#E6F1FB;color:#0C447C">Paid</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 3 -->
+<div id="panel-w3" class="panel">
+  <div class="tip-box" style="background:#E6F1FB;color:#0C447C;margin-bottom:14px">
+    <strong>সপ্তাহ ৩ লক্ষ্য:</strong> নিয়মিত কন্টেন্ট, প্রথম Boost, Campus Ambassador, প্রথম ১০টি বিক্রি
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ১৫–১৬ | কন্টেন্ট গতি বাড়ান</p>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর জন্য একটা Reel ভিডিও স্ক্রিপ্ট লিখে দাও। ১৫–৩০ সেকেন্ড। জুতা পরে ক্যাম্পাসে যাওয়ার থিম।')">
+      <div class="day-label"><div class="day-name">দিন ১৫</div><div class="day-type">শনিবার</div></div>
+      <div>
+        <p class="task-title">প্রথম Reel ভিডিও তৈরি করুন ↗</p>
+        <p class="task-desc">ক্যাম্পাস বা রাস্তায় শুট। ট্রেন্ডি মিউজিক, জুতার ক্লোজআপ। CapCut দিয়ে এডিট করুন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Facebook-এ Poll পোস্ট কীভাবে করবো? Walk Edge জুতার ব্র্যান্ডের জন্য ৫টি মজার Poll আইডিয়া দাও।')">
+      <div class="day-label"><div class="day-name">দিন ১৬</div><div class="day-type">রবিবার</div></div>
+      <div>
+        <p class="task-title">Engagement পোস্ট — Poll বা Question ↗</p>
+        <p class="task-desc">"স্নিকার না লোফার?" বা "কোন রং পছন্দ?" — Comment বাড়লে Reach বাড়ে।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ১৭–১৮ | Boost ও Ambassador</p>
+    <div class="day-row" onclick="sendPrompt('Facebook Post Boost কীভাবে করবো? কোন পোস্টটা Boost করলে বেশি বিক্রি হবে? Audience কীভাবে সেট করবো?')">
+      <div class="day-label"><div class="day-name">দিন ১৭</div><div class="day-type">সোমবার</div></div>
+      <div>
+        <p class="task-title">সেরা পোস্টটি Boost করুন — ২,০০০ টাকা ↗</p>
+        <p class="task-desc">সবচেয়ে বেশি Like পাওয়া পোস্ট বেছে নিন। ৫ দিন চালান, দিনে ৪০০ টাকা।</p>
+        <span class="badge" style="background:#E6F1FB;color:#0C447C">Paid</span>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Campus Ambassador প্রোগ্রাম কীভাবে শুরু করবো? কাকে বেছে নেবো? কী শর্তে দেবো?')">
+      <div class="day-label"><div class="day-name">দিন ১৮</div><div class="day-type">মঙ্গলবার</div></div>
+      <div>
+        <p class="task-title">Campus Ambassador খুঁজুন ↗</p>
+        <p class="task-desc">ভার্সিটির ১–২ জন popular ছাত্র। ১ জোড়া ফ্রি জুতা দিন, বিনিময়ে ৩টি পোস্ট + ট্যাগ।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ১৯–২১ | বিক্রি ও রিভিউ</p>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর জন্য একটা Flash Sale পোস্ট লিখে দাও। ২৪ ঘণ্টার অফার। Urgency তৈরি করতে হবে।')">
+      <div class="day-label"><div class="day-name">দিন ১৯</div><div class="day-type">বুধবার</div></div>
+      <div>
+        <p class="task-title">প্রথম Flash Sale করুন ↗</p>
+        <p class="task-desc">"২৪ ঘণ্টার অফার — ১০০ টাকা ছাড়!" প্রথম বিক্রি দ্রুত করার সেরা উপায়।</p>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">দিন ২০</div><div class="day-type">বৃহস্পতিবার</div></div>
+      <div>
+        <p class="task-title">অর্ডার প্রসেস ও ডেলিভারি দিন</p>
+        <p class="task-desc">প্যাকেজিং সুন্দর করুন। ভেতরে একটা ছোট "Thank you" কার্ড রাখুন Walk Edge লোগো দিয়ে।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('কাস্টমারের কাছ থেকে রিভিউ কীভাবে নেবো? কী বলে রিকোয়েস্ট করবো?')">
+      <div class="day-label"><div class="day-name">দিন ২১</div><div class="day-type">শুক্রবার</div></div>
+      <div>
+        <p class="task-title">প্রথম কাস্টমার রিভিউ পোস্ট করুন ↗</p>
+        <p class="task-desc">কাস্টমারের ছবি + মন্তব্য — সবচেয়ে শক্তিশালী মার্কেটিং। অনুমতি নিয়ে পোস্ট করুন।</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 4 -->
+<div id="panel-w4" class="panel">
+  <div class="tip-box" style="background:#FAEEDA;color:#633806;margin-bottom:14px">
+    <strong>সপ্তাহ ৪ লক্ষ্য:</strong> Ads Manager-এ প্রপার Ad, ২য় স্টক অর্ডার, মাসের হিসাব, পরের মাসের প্ল্যান
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ২২–২৩ | Facebook Ads Manager</p>
+    <div class="day-row" onclick="sendPrompt('Facebook Ads Manager এ Walk Edge-এর জন্য Traffic Ad কীভাবে বানাবো? Messenger-এ message পাঠানোর Ad কীভাবে করবো?')">
+      <div class="day-label"><div class="day-name">দিন ২২</div><div class="day-type">শনিবার</div></div>
+      <div>
+        <p class="task-title">Ads Manager-এ Messenger Ad চালু করুন ↗</p>
+        <p class="task-desc">Boost নয়, প্রপার Ad। Objective: Messages। মানুষ Ad দেখে সরাসরি Inbox-এ আসবে।</p>
+        <span class="badge" style="background:#FAEEDA;color:#633806">৩,৫০০ টাকা</span>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Facebook Ads-এর Retargeting কী? Walk Edge-এর Page visit করেছে এমন মানুষদের কীভাবে আবার Ad দেখাবো?')">
+      <div class="day-label"><div class="day-name">দিন ২৩</div><div class="day-type">রবিবার</div></div>
+      <div>
+        <p class="task-title">Facebook Pixel বা Retargeting শিখুন ↗</p>
+        <p class="task-desc">যারা আগে Page দেখেছে তাদের আবার Ad দেখানো। সবচেয়ে সস্তায় বিক্রি আসে এভাবে।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ২৪–২৫ | স্টক ও রিঅর্ডার</p>
+    <div class="day-row" onclick="sendPrompt('দ্বিতীয়বার অর্ডার দেওয়ার আগে কোন বিষয়গুলো দেখা দরকার? কোন সাইজ বেশি চলেছে সেটা কীভাবে বুঝবো?')">
+      <div class="day-label"><div class="day-name">দিন ২৪</div><div class="day-type">সোমবার</div></div>
+      <div>
+        <p class="task-title">কোন পণ্য বেশি চলেছে বিশ্লেষণ করুন ↗</p>
+        <p class="task-desc">সাইজ, রং, মডেল ধরে হিসাব করুন। পরের অর্ডারে সেগুলো বেশি রাখুন।</p>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">দিন ২৫</div><div class="day-type">মঙ্গলবার</div></div>
+      <div>
+        <p class="task-title">কোম্পানিকে ২য় অর্ডার দিন</p>
+        <p class="task-desc">এবার আত্মবিশ্বাস নিয়ে অর্ডার দিন। প্রথমবারের চেয়ে বেশি পিস নিতে পারেন।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ২৬–২৭ | ব্র্যান্ড শক্তিশালী করুন</p>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর জন্য WhatsApp Broadcast list কীভাবে বানাবো? কাস্টমারদের সাথে কীভাবে regular যোগাযোগ রাখবো?')">
+      <div class="day-label"><div class="day-name">দিন ২৬</div><div class="day-type">বুধবার</div></div>
+      <div>
+        <p class="task-title">WhatsApp Broadcast List তৈরি করুন ↗</p>
+        <p class="task-desc">যারা কিনেছে বা Inbox করেছে তাদের নম্বর রাখুন। নতুন পণ্য এলে direct message দিন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর জন্য একটা Loyalty বা Referral অফার তৈরি করতে চাই। যেমন: বন্ধুকে আনলে ছাড়। কীভাবে করবো?')">
+      <div class="day-label"><div class="day-name">দিন ২৭</div><div class="day-type">বৃহস্পতিবার</div></div>
+      <div>
+        <p class="task-title">Referral অফার চালু করুন ↗</p>
+        <p class="task-desc">"বন্ধুকে রেফার করুন — ১০০ টাকা ছাড় পান।" কাস্টমারই নতুন কাস্টমার আনবে।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">দিন ২৮–৩০ | মাসের রিভিউ ও পরের পরিকল্পনা</p>
+    <div class="day-row" onclick="sendPrompt('একটা ছোট ব্যবসার মাসিক হিসাব কীভাবে রাখবো? খরচ, বিক্রি, লাভ ট্র্যাক করার সহজ পদ্ধতি কী?')">
+      <div class="day-label"><div class="day-name">দিন ২৮</div><div class="day-type">শুক্রবার</div></div>
+      <div>
+        <p class="task-title">পুরো মাসের আর্থিক হিসাব করুন ↗</p>
+        <p class="task-desc">মোট খরচ, মোট বিক্রি, লাভ। কোন Ad সবচেয়ে কাজ করেছে সেটাও নোট করুন।</p>
+      </div>
+    </div>
+    <div class="day-row" onclick="sendPrompt('Walk Edge-এর দ্বিতীয় মাসের প্ল্যান কেমন হওয়া উচিত? কীভাবে বিক্রি ২ গুণ করবো?')">
+      <div class="day-label"><div class="day-name">দিন ২৯</div><div class="day-type">শনিবার</div></div>
+      <div>
+        <p class="task-title">২য় মাসের প্ল্যান তৈরি করুন ↗</p>
+        <p class="task-desc">কোথায় ভালো হয়েছে, কোথায় সমস্যা — সেগুলো বিশ্লেষণ করে পরের মাস আরও শক্তিশালী করুন।</p>
+      </div>
+    </div>
+    <div class="day-row">
+      <div class="day-label"><div class="day-name">দিন ৩০</div><div class="day-type">রবিবার</div></div>
+      <div>
+        <p class="task-title">একটি বিশেষ Month-End Sale পোস্ট দিন</p>
+        <p class="task-desc">মাস শেষের উত্তেজনা কাজে লাগান। "সীমিত স্টক" বা "শেষ সুযোগ" অফার দিন।</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT IDEAS -->
+<div id="panel-content" class="panel">
+  <div class="card">
+    <p class="section-label">৩০ দিনের কন্টেন্ট ক্যালেন্ডার — পোস্টের ধরন</p>
+    <div style="display:grid;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">📸</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Product Photo Post</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">সাদা ব্যাকগ্রাউন্ড, দাম, সাইজ, অর্ডার নম্বর — সপ্তাহে ২টি</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">🎬</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Reel / Short Video</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">আনবক্সিং, পরে দেখানো, lifestyle — সপ্তাহে ১টি</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">⭐</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Customer Review</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">কাস্টমারের ছবি বা স্ক্রিনশট — সপ্তাহে ১টি</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">🗳️</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Poll / Engagement</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">"কোনটা পছন্দ?" জাতীয় পোস্ট — সপ্তাহে ১টি</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">📦</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Behind the Scenes</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">প্যাকেজিং, অর্ডার করা, ডেলিভারি — ২ সপ্তাহে ১টি</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <span style="font-size:20px">🔥</span>
+        <div><p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0">Flash Sale / Offer</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0">সীমিত সময়ের অফার — মাসে ২টি</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">সেরা পোস্টিং সময়</p>
+    <div class="progress-row">
+      <span style="font-size:13px;color:var(--color-text-primary);min-width:90px">সকাল ৯–১১টা</span>
+      <div class="progress-track"><div class="progress-fill" style="width:75%;background:#1D9E75"></div></div>
+      <span style="font-size:12px;color:var(--color-text-secondary)">ভালো</span>
+    </div>
+    <div class="progress-row">
+      <span style="font-size:13px;color:var(--color-text-primary);min-width:90px">দুপুর ১–২টা</span>
+      <div class="progress-track"><div class="progress-fill" style="width:50%;background:#BA7517"></div></div>
+      <span style="font-size:12px;color:var(--color-text-secondary)">মাঝারি</span>
+    </div>
+    <div class="progress-row">
+      <span style="font-size:13px;color:var(--color-text-primary);min-width:90px">রাত ৮–১০টা</span>
+      <div class="progress-track"><div class="progress-fill" style="width:95%;background:#378ADD"></div></div>
+      <span style="font-size:12px;color:var(--color-text-secondary)">সেরা ⭐</span>
+    </div>
+  </div>
+
+  <button class="cta-btn" onclick="sendPrompt('Walk Edge-এর জন্য একটা সম্পূর্ণ Facebook পোস্ট লিখে দাও। Product showcase, দাম, অর্ডার প্রক্রিয়া সব থাকবে।')">স্যাম্পল পোস্ট লেখো ↗</button>
+  <button class="cta-btn" onclick="sendPrompt('Walk Edge-এর প্রথম Reel ভিডিওর জন্য স্ক্রিপ্ট লিখে দাও। ৩০ সেকেন্ড।')">Reel স্ক্রিপ্ট লেখো ↗</button>
+</div>
+
+<!-- CHECKLIST -->
+<div id="panel-checklist" class="panel">
+  <div class="card">
+    <p class="section-label">সপ্তাহ ২ চেকলিস্ট</p>
+    <div id="cl2"></div>
+  </div>
+  <div class="card">
+    <p class="section-label">সপ্তাহ ৩ চেকলিস্ট</p>
+    <div id="cl3"></div>
+  </div>
+  <div class="card">
+    <p class="section-label">সপ্তাহ ৪ চেকলিস্ট</p>
+    <div id="cl4"></div>
+  </div>
+  <p style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px">ক্লিক করলে টিক দেওয়া যাবে</p>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+const tasks = {
+  cl2: ['পণ্য সংগ্রহ ও মান চেক', 'সব পণ্যের ফটোশুট শেষ', 'Page সম্পূর্ণ সেটআপ (লোগো, কভার, About)', 'প্রথম লঞ্চ পোস্ট', '১০টি গ্রুপে পোস্ট', 'বন্ধুদের Like করতে বলা', 'Page Like Campaign চালু'],
+  cl3: ['প্রথম Reel ভিডিও পোস্ট', 'Poll/Engagement পোস্ট', 'সেরা পোস্ট Boost করা', 'Campus Ambassador নির্বাচন', 'প্রথম Flash Sale', 'প্রথম ১০ অর্ডার প্রসেস', 'প্রথম Customer Review পোস্ট'],
+  cl4: ['Ads Manager-এ Messenger Ad', 'কোন পণ্য বেশি চলেছে বিশ্লেষণ', 'দ্বিতীয় অর্ডার দেওয়া', 'WhatsApp Broadcast List তৈরি', 'Referral অফার চালু', 'মাসের আর্থিক হিসাব', 'Month-End Sale পোস্ট', '২য় মাসের প্ল্যান তৈরি']
+};
+
+Object.entries(tasks).forEach(([id, items]) => {
+  const el = document.getElementById(id);
+  items.forEach((item, i) => {
+    const key = id + '_' + i;
+    const checked = localStorage ? (localStorage.getItem(key) === '1') : false;
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer';
+    div.innerHTML = `<div style="width:20px;height:20px;border-radius:50%;border:1.5px solid ${checked ? '#1D9E75' : 'var(--color-border-secondary)'};background:${checked ? '#E1F5EE' : 'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px">${checked ? '✓' : ''}</div><span style="font-size:13px;color:${checked ? 'var(--color-text-tertiary)' : 'var(--color-text-primary)'};text-decoration:${checked ? 'line-through' : 'none'}">${item}</span>`;
+    div.onclick = () => {
+      const isNowChecked = div.querySelector('div').textContent !== '✓';
+      div.querySelector('div').style.background = isNowChecked ? '#E1F5EE' : 'transparent';
+      div.querySelector('div').style.borderColor = isNowChecked ? '#1D9E75' : 'var(--color-border-secondary)';
+      div.querySelector('div').textContent = isNowChecked ? '✓' : '';
+      div.querySelector('span').style.color = isNowChecked ? 'var(--color-text-tertiary)' : 'var(--color-text-primary)';
+      div.querySelector('span').style.textDecoration = isNowChecked ? 'line-through' : 'none';
+      try { localStorage.setItem(key, isNowChecked ? '1' : '0'); } catch(e){}
+    };
+    el.appendChild(div);
+  });
+});
+</script>
